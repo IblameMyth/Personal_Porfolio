@@ -1,33 +1,31 @@
+
 <div align="center">
 
   <img src="https://capsule-render.vercel.app/api?type=waving&color=8B0000&height=200&section=header&text=Mithilesh%20Laddha&fontSize=60&animation=fadeIn" width="100%" alt="Header Banner" />
 
   <p align="center">
     <b>⚡ TEAM IRON MAN vs TEAM CAPTAIN AMERICA 🛡️</b><br />
-    <i>A high-octane, single-page developer showcase built with 100% Pure HTML5 & CSS3. Zero JavaScript. Zero Database. Pure Style.</i>
+    <i>A creative developer portfolio showcasing web applications, interactive experiences, and software projects.</i>
   </p>
 
-  <!-- Badges -->
   <p align="center">
     <a href="https://github.com/IblameMyth/Personal_Porfolio">
-      <img src="https://img.shields.io/github/stars/IblameMyth/Personal_Porfolio?style=for-the-badge&logo=github&color=8B0000" alt="Stars" />
+      <img src="https://img.shields.io/github/stars/IblameMyth/Personal_Porfolio?style=for-the-badge&logo=github&color=8B0000" />
     </a>
     <a href="https://github.com/IblameMyth/Personal_Porfolio/network/members">
-      <img src="https://img.shields.io/github/forks/IblameMyth/Personal_Porfolio?style=for-the-badge&logo=github&color=0055A5" alt="Forks" />
+      <img src="https://img.shields.io/github/forks/IblameMyth/Personal_Porfolio?style=for-the-badge&logo=github&color=0055A5" />
     </a>
-    <a href="https://github.com/IblameMyth/Personal_Porfolio/blob/main/LICENSE">
-      <img src="https://img.shields.io/badge/License-MIT-FFD700?style=for-the-badge&labelColor=111111" alt="License" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-FFD700?style=for-the-badge&labelColor=111111" />
     </a>
   </p>
 
   <p align="center">
-    <a href="https://github.com/IblameMyth/Personal_Porfolio"><b>🌐 Live Demo</b></a> •
-    <a href="#-tech-stack--arsenal"><b>⚡ Tech Stack</b></a> •
-    <a href="#-featured-projects--achievements"><b>🚀 Projects</b></a> •
-    <a href="#-quick-start"><b>💻 Local Setup</b></a>
+    <a href="https://github.com/IblameMyth/Personal_Porfolio">🌐 Portfolio</a> •
+    <a href="#-tech-stack--arsenal">⚡ Tech Stack</a> •
+    <a href="#-featured-projects">🚀 Projects</a> •
+    <a href="#-quick-start">💻 Local Setup</a>
   </p>
-
-  <br />
 
 </div>
 
@@ -39,11 +37,13 @@
   <tr>
     <td width="50%" align="center">
       <h3>🔴 TEAM IRON MAN</h3>
-      <p><b>Tech & Innovation side:</b> Deep Crimson Red & Stark Gold accents, dynamic <code>conic-gradient()</code> arc-reactor progress rings, and sleek glassmorphism UI elements.</p>
+      <b>Technology & Innovation</b>
+      <p>Deep Crimson Red, Stark Gold accents, futuristic progress rings, and glassmorphism UI.</p>
     </td>
     <td width="50%" align="center">
       <h3>🔵 TEAM CAPTAIN AMERICA</h3>
-      <p><b>Tactical & Design side:</b> Vibranium Navy Blue & Metallic Silver highlights, high-contrast layouts, smooth anchor scrolling, and clean structure.</p>
+      <b>Design & Creativity</b>
+      <p>Vibranium Navy Blue, Metallic Silver highlights, modern layouts, and smooth navigation.</p>
     </td>
   </tr>
 </table>
@@ -54,20 +54,134 @@
 
 <div align="center">
 
-| Category | Arsenal Tech |
-| :--- | :--- |
-| **Markup & Structure** | <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" /> |
-| **Styling & FX Engine** | <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" /> |
-| **CSS Capabilities** | `Pure CSS3 (Zero JS)` `CSS Variables` `CSS Grid & Flexbox` `Conic Gradients` `Smooth Scroll` |
-| **Design & Typography** | <img src="https://img.shields.io/badge/FontAwesome_6-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white" /> <img src="https://img.shields.io/badge/Google_Fonts-Space_Grotesk-4285F4?style=for-the-badge&logo=google&logoColor=white" /> <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" /> <img src="https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white" /> |
+| Category | Technologies |
+|---|---|
+| Markup | HTML5 |
+| Styling | CSS3 |
+| Layout | CSS Grid, Flexbox |
+| Effects | Gradients, Glassmorphism, Animations |
+| Icons | Font Awesome 6 |
+| Typography | Google Fonts - Space Grotesk |
+| Design Tools | Figma, Canva |
 
 </div>
 
 ---
 
-## 🏆 Featured Projects & Achievements
+## 🚀 Featured Projects
 
-### 🏅 Achievements
+### 1. 💰 ExpenseWise
+**Personal Expense Tracking & Finance Management**
+
+- Track daily expenses and income.
+- Organize financial transactions.
+- Monitor spending habits.
+- Simple and user-friendly dashboard.
+
+**Technologies:** HTML, CSS, JavaScript
+
+🔗 [View Project](YOUR_EXPENSEWISE_REPOSITORY_LINK)
+
+---
+
+### 2. 🎮 Desk Dual Game
+**Interactive Gaming Experience**
+
+- Interactive browser-based games.
+- Engaging user interface.
+- Multiplayer gaming experience.
+- Fun and responsive gameplay.
+
+**Technologies:** HTML, CSS, JavaScript
+
+🔗 [View Project](YOUR_DESK_DUAL_REPOSITORY_LINK)
+
+---
+
+### 3. 🎯 GoalNote
+**Personal Goal Tracking & Productivity**
+
+- Create and manage personal goals.
+- Track progress.
+- Organize daily tasks.
+- Responsive dashboard for mobile and desktop.
+
+**Technologies:** HTML, CSS, JavaScript
+
+🔗 [View Project](YOUR_GOALNOTE_REPOSITORY_LINK)
+
+---
+
+### 4. 📦 Inventory Management System
+**Stock & Inventory Management**
+
+- Manage product information.
+- Monitor available stock.
+- Organize inventory records.
+- Simplify stock management.
+
+**Technologies:** HTML, CSS, JavaScript, Database
+
+🔗 [View Project](YOUR_INVENTORY_REPOSITORY_LINK)
+
+---
+
+### 5. 📋 Attendance Management System
+**Digital Attendance Management**
+
+- Maintain attendance records.
+- Organize student or employee information.
+- Track attendance history.
+- Simplify attendance management.
+
+**Technologies:** HTML, CSS, JavaScript, Database
+
+🔗 [View Project](YOUR_ATTENDANCE_REPOSITORY_LINK)
+
+---
+
+## 🏆 Achievements
+
 - 🥈 **Top 10 Finalist** — Tadoba Hackathon 2025
 
-### 📦 Showcase Projects
+---
+
+## 💻 Quick Start
+
+Clone the repository:
+
+```bash
+git clone https://github.com/IblameMyth/Personal_Porfolio.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd Personal_Porfolio
+```
+
+Open `index.html` in your browser.
+
+---
+
+## 📬 Connect With Me
+
+<div align="center">
+
+<a href="https://github.com/IblameMyth">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<a href="YOUR_LINKEDIN_URL">
+  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
+
+</div>
+
+---
+
+<div align="center">
+  <h3>⚡ BUILD LIKE IRON MAN. DESIGN LIKE CAPTAIN AMERICA. 🛡️</h3>
+  <i>Thanks for visiting my portfolio!</i>
+</div>
+
