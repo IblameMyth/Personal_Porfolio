@@ -150,10 +150,11 @@
       <div>
         <button type="button" onclick="window.open('https://github.com/IblameMyth/ExpenseWise', '_blank')">ExpenseWise</button>
         <button type="button" onclick="window.open('https://github.com/IblameMyth/Desk-Dual', '_blank')">Desk Dual Game</button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/GoalNote', '_blank')">GoalNote</button>
         <button type="button" onclick="window.open('https://github.com/IblameMyth/inventory-system', '_blank')">Inventory System</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/Task_Net', '_blank')">TaskNet</button>
         <button type="button" onclick="window.open('https://github.com/IblameMyth/Attendance-Management-Service', '_blank')">Attendance Management Service </button>
-
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/Image_Processing_Project', '_blank')">Face Blur Tool</button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/MFDA_Mini_Project', '_blank')">MFDA Mini Project</button>
       </div>
     </section>
   </main>
@@ -186,5 +187,59 @@
       <div>Designed by Mithilesh Laddha.</div>
     </section>
   </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile quick navigation">
+    <a class="dock-link is-active" href="#home" aria-current="page">
+      <span class="dock-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+      <span>Home</span>
+    </a>
+    <a class="dock-link" href="#about">
+      <span class="dock-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+      <span>About</span>
+    </a>
+    <a class="dock-link" href="#portfolio">
+      <span class="dock-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+      <span>Work</span>
+    </a>
+    <a class="dock-link" href="#contact">
+      <span class="dock-icon"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></span>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <script>
+    // Keep the floating mobile dock in sync with the section currently in view.
+    (() => {
+      const links = [...document.querySelectorAll('.mobile-dock .dock-link')];
+      const sections = links
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        links.forEach(link => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActive(visible.target.id);
+        }, { rootMargin: '-25% 0px -45% 0px', threshold: [0.05, 0.2, 0.5] });
+
+        sections.forEach(section => observer.observe(section));
+      }
+
+      links.forEach(link => link.addEventListener('click', () => {
+        setActive(link.getAttribute('href').slice(1));
+      }));
+    })();
+  </script>
+
 </body>
 </html>
