@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mithilesh Laddha</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070a14">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -23,6 +26,7 @@
       </ul>
     </nav>
     <button type="button" id="menu-open" aria-label="Open quick menu">Ctrl K</button>
+    <button type="button" id="install-app" class="btn-outline">Install app</button>
     <a class="btn-orange" href="Mithilesh_Laddha.pdf" download>Download CV</a>
   </header>
 
@@ -297,6 +301,12 @@
 </dialog>
 <canvas id="particles" aria-hidden="true"></canvas>
 <button type="button" id="to-top" aria-label="Back to top">&#8593;</button>
+<dialog id="install-help" aria-label="How to install">
+  <p><b>Android / computer:</b> open the browser menu and choose “Install app” or “Add to Home screen”.</p>
+  <p><b>iPhone / iPad:</b> tap Share, then “Add to Home Screen”.</p>
+  <form method="dialog"><button class="btn-outline" style="color:inherit;cursor:pointer">Close</button></form>
+</dialog>
 <script src="fx.js"></script>
+<script src="install.js"></script>
 </body>
 </html>

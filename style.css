@@ -463,3 +463,11 @@ footer>div:first-child:hover{background-size:100% 100%}
 #home>.about-more{grid-column:1/-1;order:2;display:block;min-width:0}
 #home>.about-more>div{align-items:stretch}
 #home>.about-more .terminal{max-width:none;margin-top:0}
+
+/* install app */
+#install-app{cursor:pointer;font:800 14px 'Manrope',sans-serif;color:var(--text);padding:11px 18px}
+#install-app[hidden]{display:none}
+#install-help{margin:auto;width:min(360px,90vw);padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+#install-help::backdrop{background:rgba(3,5,10,.7)}
+#install-help p{margin-bottom:12px}
+@media(max-width:760px){header{flex-wrap:wrap}}
