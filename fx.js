@@ -221,7 +221,7 @@ menu.addEventListener('click', e => {
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // About text lights up word by word on scroll
-  const intro = document.querySelector('#about > div > p');
+  const intro = document.querySelector('.hero-copy .intro');
   intro.innerHTML = intro.textContent.trim().split(/\s+/)
     .map(word => `<span class="word">${word}</span>`).join(' ');
   const words = [...intro.children];
