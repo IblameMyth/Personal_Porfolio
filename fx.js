@@ -1,5 +1,5 @@
 // Spotlight that follows the pointer on service and project cards
-document.querySelectorAll('#services > div:last-child > div, #portfolio button').forEach(card => {
+document.querySelectorAll('#services > div:last-child > div, #portfolio .card').forEach(card => {
   card.addEventListener('pointermove', e => {
     const box = card.getBoundingClientRect();
     card.style.setProperty('--x', `${e.clientX - box.left}px`);
@@ -66,13 +66,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       entry.target.classList.add('in');
       reveal.unobserve(entry.target);
     }));
-    document.querySelectorAll('h2, .terminal, .education-card, #services > div:last-child > div, #portfolio button')
+    document.querySelectorAll('h2, .terminal, .education-card, #services > div:last-child > div, #portfolio .card')
       .forEach(el => { el.classList.add('fade'); reveal.observe(el); });
   }
 }
 
 // Project search
-const projects = [...document.querySelectorAll('#portfolio button')];
+const projects = [...document.querySelectorAll('#portfolio .card')];
 document.getElementById('project-search').addEventListener('input', e => {
   const query = e.target.value.trim().toLowerCase();
   let shown = 0;
