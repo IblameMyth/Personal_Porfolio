@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mithilesh Laddha</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
+  <div class="loader" aria-hidden="true"><i></i></div>
+  <div class="progress" aria-hidden="true"></div>
   <header>
     <div>Mithilesh Laddha</div>
     <nav>
@@ -15,18 +17,27 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#about">About Me</a></li>
-        <li><a href="#portfolio ">Projects Highlights</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Projects Highlights</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <button type="button" id="menu-open" aria-label="Open quick menu">Ctrl K</button>
     <a class="btn-orange" href="Mithilesh_Laddha.pdf" download>Download CV</a>
   </header>
 
   <main>
     <section id="home">
+      <div class="meteors" aria-hidden="true"><i style="left:15%;animation-delay:0s"></i><i style="left:32%;animation-delay:2.5s"></i><i style="left:48%;animation-delay:1.2s"></i><i style="left:63%;animation-delay:4s"></i><i style="left:78%;animation-delay:0.6s"></i><i style="left:90%;animation-delay:3.1s"></i><i style="left:98%;animation-delay:5s"></i></div>
       <div class="hero-copy">
+        <p class="status"><i aria-hidden="true"></i><b>Open to internships and freelance work</b></p>
         <span>Hi I'm</span>
-        <h1>Mithilesh Laddha</h1>
+        <h1><em>Mithilesh</em> <em>Laddha</em></h1>
+        <p class="rotate">I build <b id="rotate">responsive websites</b></p>
+        <div class="hero-cta">
+          <a class="btn-orange" href="#portfolio">View projects</a>
+          <a class="btn-outline" href="#contact">Contact me</a>
+        </div>
         
         <div class="hero-stats">
           <div class="hero-stat">
@@ -45,9 +56,11 @@
       </div>
       
       <div>
-        <img src="Me (2).jpeg" alt="Mithilesh Laddha profile photo">
+        <img src="Me (2).jpeg" alt="Mithilesh Laddha profile photo"><div class="orbit-path" aria-hidden="true"></div><span class="orbit" style="--a:0deg" aria-hidden="true"><i class="fa-brands fa-html5"></i></span><span class="orbit" style="--a:72deg" aria-hidden="true"><i class="fa-brands fa-css3-alt"></i></span><span class="orbit" style="--a:144deg" aria-hidden="true"><i class="fa-brands fa-python"></i></span><span class="orbit" style="--a:216deg" aria-hidden="true"><i class="fa-brands fa-figma"></i></span><span class="orbit" style="--a:288deg" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
       </div>
     </section>
+
+    <div class="marquee"><div><span>Frontend</span><span>C and C++</span><span>SQL</span><span>R</span><span>Python</span><span>Figma</span><span>Backend</span></div><div aria-hidden="true"><span>Frontend</span><span>C and C++</span><span>SQL</span><span>R</span><span>Python</span><span>Figma</span><span>Backend</span></div></div>
 
     <section id="services">
       <div>
@@ -56,32 +69,32 @@
       </div>
       <div>
         <div>
-          <div>FE</div>
+          <div><i class="fa-solid fa-code" aria-hidden="true"></i></div>
           <h3>Frontend Development</h3>
           <p>Building modern, responsive websites with clean code and strong visual design.</p>
         </div>
         <div>
-          <div>WD</div>
+          <div><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
           <h3>Web Design</h3>
           <p>Optimizing page load speeds, assets, and rendering for smooth, fast, and light user experiences.</p>
         </div>
         <div>
-          <div>RD</div>
+          <div><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
           <h3>Responsive Design</h3>
           <p>Responsive layouts that look sharp on desktop, tablet, and mobile screens.</p>
         </div>
         <div>
-          <div>API</div>
+          <div><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
           <h3>API Integration</h3>
           <p>Connecting frontend applications with backend services and REST APIs to dynamically fetch and process data.</p>
         </div>
         <div>
-          <div>CC</div>
+          <div><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div>
           <h3>Clean Architecture</h3>
           <p>Writing scalable, well-structured markup and styles that can be easily extended and maintained.</p>
         </div>
         <div>
-          <div>UI</div>
+          <div><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
           <h3>Content Cleanup</h3>
           <p>Turning placeholder sections into clear content that actually communicates value.</p>
         </div>
@@ -93,6 +106,12 @@
         <h2>About Me</h2>
         <p>I am Mithilesh Laddha, a fresher web developer building modern, responsive websites with clean code and strong visual design. I focus on creating fast, user-friendly interfaces and sharp, high-quality projects.</p>
         <a class="btn-orange" href="Mithilesh_Laddha.pdf" download>Download CV</a>
+        <div class="terminal">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p>$ whoami</p><p>Mithilesh Laddha, fresher web developer</p>
+          <p>$ cat studies.txt</p><p>B.Tech in Computer Technology, 2024 - 2028</p>
+          <p>$ status</p><p>Open to internships and freelance work</p>
+        </div>
         <div class="education-section">
           <div class="education-grid">
             <div class="education-card">
@@ -113,48 +132,91 @@
       </div>
     </section>
     <section id="skills">
+      <h2>Skills</h2>
       <div>
         <div style="--value: 100;"><span>100%</span></div>
-        <p>FrontEnd Development</p>
+        <p><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> FrontEnd Development</p>
       </div>
       <div>
         <div style="--value: 90;"><span>90%</span></div>
-        <p>C,C++</p>
+        <p><i class="fa-solid fa-code" aria-hidden="true"></i> C,C++</p>
       </div>
       <div>
         <div style="--value: 30;"><span>30%</span></div>
-        <p>Backend Development</p>
+        <p><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Development</p>
       </div>
       <div>
         <div style="--value: 60;"><span>60%</span></div>
-        <p>Figma</p>
+        <p><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</p>
       </div>
       <div>
         <div style="--value: 90;"><span>90%</span></div>
-        <p>R</p>
+        <p><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> R</p>
       </div>
       <div>
         <div style="--value: 90;"><span>90%</span></div>
-        <p>SQL</p>
+        <p><i class="fa-solid fa-database" aria-hidden="true"></i> SQL</p>
       </div>
       <div>
         <div style="--value: 30;"><span>30%</span></div>
-        <p>Python</p>  
+        <p><i class="fa-brands fa-python" aria-hidden="true"></i> Python</p>  
       </div>
     </section>
+
+    <div class="marquee reverse" aria-hidden="true"><div><span>ExpenseWise</span><span>Desk Dual</span><span>GoalNote</span><span>Inventory System</span><span>Attendance Service</span><span>Face Blur Tool</span><span>MFDA</span></div><div><span>ExpenseWise</span><span>Desk Dual</span><span>GoalNote</span><span>Inventory System</span><span>Attendance Service</span><span>Face Blur Tool</span><span>MFDA</span></div></div>
 
     <section id="portfolio">
       <div>
         <h2>Projects Highlights</h2>
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="project-search" type="search" placeholder="Search projects" aria-label="Search projects">
+          <output id="project-count" aria-live="polite"></output>
+        </div>
       </div>
       <div>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/ExpenseWise', '_blank')">ExpenseWise</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/Desk-Dual', '_blank')">Desk Dual Game</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/GoalNote', '_blank')">GoalNote</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/inventory-system', '_blank')">Inventory System</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/Attendance-Management-Service', '_blank')">Attendance Management Service </button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/Image_Processing_Project', '_blank')">Face Blur Tool</button>
-        <button type="button" onclick="window.open('https://github.com/IblameMyth/MFDA_Mini_Project', '_blank')">MFDA Mini Project</button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/ExpenseWise', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>ExpenseWise</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+          <b>ExpenseWise</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/Desk-Dual', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Desk-Dual</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+          <b>Desk Dual Game</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/GoalNote', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>GoalNote</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
+          <b>GoalNote</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/inventory-system', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>inventory-system</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-boxes-stacked"></i></span>
+          <b>Inventory System</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/Attendance-Management-Service', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Attendance-Management-Service</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+          <b>Attendance Management Service</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/Image_Processing_Project', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Image_Processing_Project</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-user-secret"></i></span>
+          <b>Face Blur Tool</b>
+          <em>View code on GitHub</em>
+        </button>
+        <button type="button" onclick="window.open('https://github.com/IblameMyth/MFDA_Mini_Project', '_blank')">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>MFDA_Mini_Project</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+          <b>MFDA Mini Project</b>
+          <em>View code on GitHub</em>
+        </button>
       </div>
     </section>
   </main>
@@ -170,19 +232,21 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#portfolio">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="social-icons">
-        <a href="https://www.instagram.com/myth06.exe?igsh=OXpoeTJkbG1rNGt1" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/mithilesh-laddha-815542329/" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://x.com/MithileshLaddha" target="_blank" rel="noreferrer"><i class="fa-solid fa-globe"></i></a>
-        <a href="https://github.com/IblameMyth" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.instagram.com/myth06.exe?igsh=OXpoeTJkbG1rNGt1" target="_blank" rel="noreferrer" data-tip="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/mithilesh-laddha-815542329/" target="_blank" rel="noreferrer" data-tip="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://x.com/MithileshLaddha" target="_blank" rel="noreferrer" data-tip="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://github.com/IblameMyth" target="_blank" rel="noreferrer" data-tip="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
       </div>
       <div>
-        <span style="margin-right: 15px;">mithileshaddha12345@gmail.com</span>
-        <span>+91 9403149411</span>
+        <a href="mailto:mithileshaddha12345@gmail.com">mithileshaddha12345@gmail.com</a>
+        <a href="tel:+919403149411">+91 9403149411</a>
+        <button type="button" id="copy-email">Copy email</button>
       </div>
       <div>Designed by Mithilesh Laddha.</div>
     </section>
@@ -241,5 +305,11 @@
     })();
   </script>
 
+<dialog id="menu" aria-label="Quick menu">
+  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About me</a><a href="#skills">Skills</a><a href="#portfolio">Projects</a><a href="#contact">Contact</a><a href="Mithilesh_Laddha.pdf" download>Download CV</a><a href="https://github.com/IblameMyth" target="_blank" rel="noreferrer">Open GitHub</a></nav>
+</dialog>
+<canvas id="particles" aria-hidden="true"></canvas>
+<button type="button" id="to-top" aria-label="Back to top">&#8593;</button>
+<script src="fx.js"></script>
 </body>
 </html>
