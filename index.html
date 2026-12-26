@@ -1,46 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0c0718">
-<title>Vinylogue</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
-<link rel="stylesheet" href="mobile.css?v=58">
-<link rel="stylesheet" href="modern.css?v=25">
-<link rel="stylesheet" href="components.css?v=29">
-<link rel="stylesheet" href="theme.css?v=34">
-<link rel="stylesheet" href="more.css?v=35">
-<link rel="stylesheet" href="studio.css?v=45">
-<link rel="stylesheet" href="welcome.css?v=54">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mithilesh Laddha</title>
+  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#070a14">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="extras.css?v=24">
+  <link rel="stylesheet" href="more.css?v=24">
+  <link rel="stylesheet" href="glass.css?v=24">
+  <link rel="stylesheet" href="carousel.css?v=24">
+  <link rel="stylesheet" href="ui.css?v=33">
+  <link rel="stylesheet" href="modern.css?v=33">
 </head>
 <body>
-<div class="beams" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
-<header class="glass"><b>VINYLOGUE</b><i id="lens"></i><button id="view">Top view</button><button id="lid">Lid</button><button id="help" data-tip="Shortcuts (?)">?</button><button id="g">Sign in</button></header>
-<div id="now"><span id="badge">Stopped</span><b id="title">Pick a record</b><span id="artist">Search, or choose from the list.</span>
-<div class="bar"><time id="t0">0:00</time><input id="seek" type="range" max="1000" value="0" aria-label="Seek"><time id="t1">0:00</time><button id="fav" data-tip="Save song" aria-label="Save song">♡</button></div></div>
-<div id="yt" aria-hidden="true"><div id="ytp"></div></div>
-<section class="panel glass" id="crate"><nav class="tabs"><button data-tab="list" class="on">Songs</button><button data-tab="favs">Saved</button></nav><p id="msg" role="status">Search for a song or open a playlist.</p><div id="list"></div><div id="favs" hidden></div><div id="pls" hidden>Sign in to see your playlists.</div><label class="file">Add from this device<input id="files" type="file" accept="audio/*" multiple hidden></label></section>
-<div class="dock glass"><label class="search"><input id="q" placeholder="Search a song or paste a link" aria-label="Search songs" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="clear" aria-label="Clear search">×</button><kbd>/</kbd></label><button id="go">Search</button>
-<button id="shuffle" data-tip="Shuffle (S)" aria-label="Shuffle">⤮</button><button id="prev" data-tip="Previous" aria-label="Previous">⏮</button><button id="play" class="main">Play</button><button id="next" data-tip="Next" aria-label="Next">⏭</button><button id="repeat" data-tip="Repeat one (R)" aria-label="Repeat one">↻</button>
-<div class="seg"><button data-rpm="33" class="on">33</button><button data-rpm="45">45</button></div><button id="speed" hidden></button>
-<button class="pl-btn" type="button">Playlists</button><button id="mute" data-tip="Mute (M)">Mute</button><input id="vol" type="range" min="0" max="1" step=".01" value=".7" aria-label="Volume"></div>
-<a id="privacy" href="privacy.html">Privacy</a>
-<div id="toast" role="status"></div>
-<dialog id="keys" class="glass"><h2>Shortcuts</h2><p><kbd>Space</kbd> play or pause</p><p><kbd>/</kbd> search</p><p><kbd>←</kbd> <kbd>→</kbd> skip 5 seconds</p><p><kbd>M</kbd> mute, <kbd>S</kbd> shuffle, <kbd>R</kbd> repeat</p><form method="dialog"><button class="main">Close</button></form></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js?v=25"></script>
-<script src="bundle.js?v=56"></script>
-<script src="realism.js?v=956"></script>
-<script src="studio.js?v=49"></script>
-<script src="retro.js?v=4"></script>
-<script src="install.js?v=58"></script>
+  <div class="loader" aria-hidden="true"><i></i></div>
+  <div class="progress" aria-hidden="true"></div>
+  <header>
+    <div>Mithilesh Laddha</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Projects Highlights</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="menu-open" aria-label="Open quick menu">Ctrl K</button>
+    <button type="button" id="install-app" class="btn-outline">Install app</button>
+    <a class="btn-orange" href="Mithilesh_Laddha.pdf" download>Download CV</a>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="meteors" aria-hidden="true"><i style="left:15%;animation-delay:0s"></i><i style="left:32%;animation-delay:2.5s"></i><i style="left:48%;animation-delay:1.2s"></i><i style="left:63%;animation-delay:4s"></i><i style="left:78%;animation-delay:0.6s"></i><i style="left:90%;animation-delay:3.1s"></i><i style="left:98%;animation-delay:5s"></i></div>
+      <div class="hero-copy">
+        <p class="status"><i aria-hidden="true"></i><b>Open to internships and freelance work</b></p>
+        <span>Hi I'm</span>
+        <h1><em>Mithilesh</em> <em>Laddha</em></h1>
+        <p class="rotate">I build <b id="rotate">responsive websites</b></p>
+        <p class="intro">I am Mithilesh Laddha, a web developer with hands-on experience in web development, building modern, responsive websites with clean code and strong visual design. I focus on creating fast, user-friendly interfaces and sharp, high-quality projects.</p>
+        <div class="hero-cta">
+          <a class="btn-orange" href="#portfolio">View projects</a>
+          <a class="btn-outline" href="#contact">Contact me</a>
+          <a class="btn-outline" href="Mithilesh_Laddha.pdf" download>Download CV</a>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>Hands-on Experience</h3>
+            <p>In Web Development</p>
+          </div>
+          <div class="hero-stat">
+            <h3>3+ Projects Done</h3>
+            <p>Projects Completed</p>
+          </div>
+          <div class="hero-stat">
+            <h3>Quick Learner</h3>
+            <p>Adapts Easily to New Environments</p>
+          </div>
+        </div>
+      </div>
+      
+      <div id="about" class="about-more">
+        <div class="terminal">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p>$ whoami</p><p>Mithilesh Laddha, web developer with hands-on experience</p>
+          <p>$ cat studies.txt</p><p>B.Tech in Computer Technology, 2024 - 2028</p>
+          <p>$ status</p><p>Open to internships and freelance work</p>
+        </div>
+        <div class="education-section">
+          <div class="education-grid">
+            <div class="education-card">
+              <span class="education-year">2024 - 2028</span>
+              <h4>B.Tech in Computer Technology</h4>
+              <p>Focused on web development, programming fundamentals, and modern UI building.</p>
+              <a class="btn-orange location-btn" href="https://maps.app.goo.gl/wVbE4fWwPuoikrcg8" target="_blank" rel="noreferrer">College</a>
+            </div>
+            <div class="education-card">
+              <span class="education-year">2025</span>
+              <h4>Achievements</h4>
+              <p>Built multiple responsive projects and improved UI skills through hands-on practice.</p>
+              <p>Came In Top 6 in Tadoba Hackathon 2025</p>
+              <p>Developed a strong foundation in web development and programming concepts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="Me (2).jpeg" alt="Mithilesh Laddha profile photo"><div class="orbit-path" aria-hidden="true"></div><span class="orbit" style="--a:0deg" aria-hidden="true"><i class="fa-brands fa-html5"></i></span><span class="orbit" style="--a:72deg" aria-hidden="true"><i class="fa-brands fa-css3-alt"></i></span><span class="orbit" style="--a:144deg" aria-hidden="true"><i class="fa-brands fa-python"></i></span><span class="orbit" style="--a:216deg" aria-hidden="true"><i class="fa-brands fa-figma"></i></span><span class="orbit" style="--a:288deg" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+      </div>
+    </section>
+
+    <div class="marquee"><div><span>Frontend</span><span>C and C++</span><span>SQL</span><span>R</span><span>Python</span><span>Figma</span><span>Backend</span></div><div aria-hidden="true"><span>Frontend</span><span>C and C++</span><span>SQL</span><span>R</span><span>Python</span><span>Figma</span><span>Backend</span></div></div>
+
+    <section id="services">
+      <div>
+        <h2>What I Do</h2>
+        <p>Creating seamless digital experiences with a focus on modern web technologies and user-centered design.</p>
+      </div>
+      <div>
+        <div>
+          <div><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+          <h3>Frontend Development</h3>
+          <p>Building modern, responsive websites with clean code and strong visual design.</p>
+        </div>
+        <div>
+          <div><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
+          <h3>Web Design</h3>
+          <p>Optimizing page load speeds, assets, and rendering for smooth, fast, and light user experiences.</p>
+        </div>
+        <div>
+          <div><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
+          <h3>Responsive Design</h3>
+          <p>Responsive layouts that look sharp on desktop, tablet, and mobile screens.</p>
+        </div>
+        <div>
+          <div><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+          <h3>API Integration</h3>
+          <p>Connecting frontend applications with backend services and REST APIs to dynamically fetch and process data.</p>
+        </div>
+        <div>
+          <div><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div>
+          <h3>Clean Architecture</h3>
+          <p>Writing scalable, well-structured markup and styles that can be easily extended and maintained.</p>
+        </div>
+        <div>
+          <div><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
+          <h3>Content Cleanup</h3>
+          <p>Turning placeholder sections into clear content that actually communicates value.</p>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> FrontEnd Development</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-solid fa-code" aria-hidden="true"></i> C,C++</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Development</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> R</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-solid fa-database" aria-hidden="true"></i> SQL</p>
+      </div>
+      <div>
+        <div aria-hidden="true"></div>
+        <p><i class="fa-brands fa-python" aria-hidden="true"></i> Python</p>  
+      </div>
+    </section>
+
+    <div class="marquee reverse" aria-hidden="true"><div><span>Desk Dual</span><span>Vinylogue</span><span>ExpenseWise</span><span>GoalNote</span><span>Inventory System</span><span>Attendance Service</span><span>Face Blur Tool</span><span>MFDA</span></div><div><span>Desk Dual</span><span>Vinylogue</span><span>ExpenseWise</span><span>GoalNote</span><span>Inventory System</span><span>Attendance Service</span><span>Face Blur Tool</span><span>MFDA</span></div></div>
+
+    <section id="portfolio">
+      <div>
+        <h2>Projects Highlights</h2>
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="project-search" type="search" placeholder="Search projects" aria-label="Search projects">
+          <output id="project-count" aria-live="polite"></output>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Desk-Dual</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+          <b>Desk Dual Game</b>
+          <p class="about">Browser games to play with a friend.</p>
+          <span class="links"><a href="https://desk-dual.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/Desk-Dual" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Vinylogue</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></span>
+          <b>Vinylogue</b>
+          <p class="about">Search for songs from YouTube and play them on a vinyl-themed website. No login needed.</p>
+          <span class="links"><a href="https://vinylogue.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/Vinylogue-" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>ExpenseWise</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+          <b>ExpenseWise</b>
+          <p class="about">Track daily expenses and income, and keep an eye on spending habits.</p>
+          <span class="links"><a href="https://expensewise-web.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/ExpenseWise" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>GoalNote</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
+          <b>GoalNote</b>
+          <p class="about">Set personal goals, track progress and organise daily tasks.</p>
+          <span class="links"><a href="https://goalnote.vercel.app/" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/GoalNote" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>inventory-system</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-boxes-stacked"></i></span>
+          <b>Inventory System</b>
+          <p class="about">Manage product details and monitor available stock.</p>
+          <span class="links"><a href="https://inventory-system-puce-eight.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/inventory-system" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Attendance-Management-Service</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+          <b>Attendance Management Service</b>
+          <p class="about">Keep attendance records and look back at attendance history.</p>
+          <span class="links"><a href="https://hostelmanagementsystem-navy.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/Attendance-Management-Service" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>Image_Processing_Project</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-user-secret"></i></span>
+          <b>Face Blur Tool</b>
+          <p class="about">Blurs faces in images.</p>
+          <span class="links"><a href="https://face-blur-death-note.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/Image_Processing_Project" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+        <div class="card">
+          <span class="win" aria-hidden="true"><i></i><i></i><i></i><small>MFDA_Mini_Project</small></span>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+          <b>MFDA Mini Project</b>
+          <span class="links"><a href="https://mfdaproject.vercel.app" target="_blank" rel="noreferrer">Live website</a><a href="https://github.com/IblameMyth/MFDA_Mini_Project" target="_blank" rel="noreferrer">GitHub code</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div>Mithilesh Laddha</div>
+    <section id="contact">
+      <div>
+        <p>Open to internships, freelance work, and collaboration on UI-focused projects.</p>
+      </div>
+        <h2>Contact Me</h2>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#portfolio">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/myth06.exe?igsh=OXpoeTJkbG1rNGt1" target="_blank" rel="noreferrer" data-tip="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/mithilesh-laddha-815542329/" target="_blank" rel="noreferrer" data-tip="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://x.com/MithileshLaddha" target="_blank" rel="noreferrer" data-tip="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://github.com/IblameMyth" target="_blank" rel="noreferrer" data-tip="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+      <div>
+        <a href="mailto:mithileshaddha12345@gmail.com">mithileshaddha12345@gmail.com</a>
+        <a href="tel:+919403149411">+91 9403149411</a>
+        <button type="button" id="copy-email">Copy email</button>
+      </div>
+      <div>Designed by Mithilesh Laddha.</div>
+    </section>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile quick navigation">
+    <a class="dock-link is-active" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
+    <a class="dock-link" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><span>About</span></a>
+    <a class="dock-link" href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Services</span></a>
+    <a class="dock-link" href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg><span>Skills</span></a>
+    <a class="dock-link" href="#portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V4h6v3"/></svg><span>Projects</span></a>
+    <a class="dock-link" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l8 3 3 8z"/></svg><span>Contact</span></a>
+  </nav>
+
+  <script>
+    // Keep the floating mobile dock in sync with the section currently in view.
+    (() => {
+      const links = [...document.querySelectorAll('.mobile-dock .dock-link')];
+      const sections = links
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        links.forEach(link => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+          if (active) link.parentElement.scrollTo({ left: link.offsetLeft - (link.parentElement.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActive(visible.target.id);
+        }, { rootMargin: '-25% 0px -45% 0px', threshold: [0.05, 0.2, 0.5] });
+
+        sections.forEach(section => observer.observe(section));
+      }
+
+      links.forEach(link => link.addEventListener('click', () => {
+        setActive(link.getAttribute('href').slice(1));
+      }));
+    })();
+  </script>
+
+<dialog id="menu" aria-label="Quick menu">
+  <nav><a href="#home">Home</a><a href="#about">About me</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#portfolio">Projects</a><a href="#contact">Contact</a><a href="Mithilesh_Laddha.pdf" download>Download CV</a><a href="https://github.com/IblameMyth" target="_blank" rel="noreferrer">Open GitHub</a></nav>
+</dialog>
+<canvas id="particles" aria-hidden="true"></canvas>
+<button type="button" id="to-top" aria-label="Back to top">&#8593;</button>
+<dialog id="install-help" aria-label="How to install">
+  <p><b>Android / computer:</b> open the browser menu and choose “Install app” or “Add to Home screen”.</p>
+  <p><b>iPhone / iPad:</b> tap Share, then “Add to Home Screen”.</p>
+  <form method="dialog"><button class="btn-outline" style="color:inherit;cursor:pointer">Close</button></form>
+</dialog>
+<script src="fx.js?v=24"></script>
+<script src="install.js"></script>
+<script src="extras.js?v=24"></script>
+<script src="more.js?v=24"></script>
+<script src="tools.js?v=24"></script>
+<script src="plus.js?v=24"></script>
+<script src="preview.js?v=24"></script>
+<script src="carousel.js?v=33"></script>
+<script src="ui.js?v=33"></script>
+<script src="hub.js?v=33"></script>
 </body>
 </html>
