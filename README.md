@@ -70,21 +70,7 @@
 
 ## 🚀 Featured Projects
 
-### 1. 💰 ExpenseWise
-**Personal Expense Tracking & Finance Management**
-
-- Track daily expenses and income.
-- Organize financial transactions.
-- Monitor spending habits.
-- Simple and user-friendly dashboard.
-
-**Technologies:** HTML, CSS, JavaScript
-
-🔗 [View Project](YOUR_EXPENSEWISE_REPOSITORY_LINK)
-
----
-
-### 2. 🎮 Desk Dual Game
+### 1. 🎮 Desk Dual Game
 **Interactive Gaming Experience**
 
 - Interactive browser-based games.
@@ -94,11 +80,37 @@
 
 **Technologies:** HTML, CSS, JavaScript
 
-🔗 [View Project](YOUR_DESK_DUAL_REPOSITORY_LINK)
+🔗 [View Project](https://github.com/IblameMyth/Desk-Dual)
 
 ---
 
-### 3. 🎯 GoalNote
+### 2. 💿 Vinylogue
+**Vinyl-Themed Music Website**
+
+- Search and play songs from YouTube.
+- No login needed.
+
+**Technologies:** HTML, CSS, JavaScript, YouTube Data API
+
+🔗 [View Project](https://github.com/IblameMyth/Vinylogue-)
+
+---
+
+### 3. 💰 ExpenseWise
+**Personal Expense Tracking & Finance Management**
+
+- Track daily expenses and income.
+- Organize financial transactions.
+- Monitor spending habits.
+- Simple and user-friendly dashboard.
+
+**Technologies:** HTML, CSS, JavaScript
+
+🔗 [View Project](https://github.com/IblameMyth/ExpenseWise)
+
+---
+
+### 4. 🎯 GoalNote
 **Personal Goal Tracking & Productivity**
 
 - Create and manage personal goals.
@@ -108,11 +120,11 @@
 
 **Technologies:** HTML, CSS, JavaScript
 
-🔗 [View Project](YOUR_GOALNOTE_REPOSITORY_LINK)
+🔗 [View Project](https://github.com/IblameMyth/GoalNote)
 
 ---
 
-### 4. 📦 Inventory Management System
+### 5. 📦 Inventory Management System
 **Stock & Inventory Management**
 
 - Manage product information.
@@ -122,11 +134,11 @@
 
 **Technologies:** HTML, CSS, JavaScript, Database
 
-🔗 [View Project](YOUR_INVENTORY_REPOSITORY_LINK)
+🔗 [View Project](https://github.com/IblameMyth/inventory-system)
 
 ---
 
-### 5. 📋 Attendance Management System
+### 6. 📋 Attendance Management System
 **Digital Attendance Management**
 
 - Maintain attendance records.
@@ -136,7 +148,7 @@
 
 **Technologies:** HTML, CSS, JavaScript, Database
 
-🔗 [View Project](YOUR_ATTENDANCE_REPOSITORY_LINK)
+🔗 [View Project](https://github.com/IblameMyth/Attendance-Management-Service)
 
 ---
 
