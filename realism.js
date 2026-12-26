@@ -37,6 +37,7 @@ vertexShader:`varying vec2 p;varying vec3 wp,ax,ay,an;
 void main(){p=position.xy;ax=normalize(mat3(modelMatrix)*vec3(1.,0.,0.));ay=normalize(mat3(modelMatrix)*vec3(0.,1.,0.));an=normalize(mat3(modelMatrix)*vec3(0.,0.,1.));
 vec4 w=modelMatrix*vec4(position,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
 fragmentShader:`uniform sampler2D prof,art;varying vec2 p;varying vec3 wp,ax,ay,an;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 void main(){
  float r=length(p),a=atan(p.y,p.x),u=(r-.95)/1.63;
  vec4 g=texture2D(prof,vec2(u,.5));float flatBand=g.g;
@@ -47,10 +48,12 @@ void main(){
  vec3 col=texture2D(art,p/5.16+.5).rgb*(.82+g.r*.3)+g.r*.012;
  vec3 L[2];L[0]=normalize(vec3(-.55,.62,-.56));L[1]=normalize(vec3(.75,.55,.36));
  vec3 C[2];C[0]=vec3(1.,.93,.84);C[1]=vec3(.72,.82,1.);
+ float lit=0.;
  for(int i=0;i<2;i++){
   vec3 H=normalize(L[i]+V);
   float th=dot(T,H),s=sqrt(max(0.,1.-th*th));
   float sharp=pow(s,60.),soft=pow(s,9.);
+  lit+=soft;
   float grain=.35+1.3*g.r*g.r;
   float tint=dot(B,H)*9.+r*5.;
   vec3 iris=1.+.16*cos(tint+vec3(0.,2.1,4.2));
@@ -59,6 +62,25 @@ void main(){
  }
  float f=pow(1.-max(dot(an,V),0.),4.);col+=vec3(.16,.15,.22)*f;
  col+=vec3(.09)*smoothstep(.025,0.,abs(r-2.555));
+ /* run-out spiral in the dead wax and lead-in spiral at the rim */
+ float turn=a/6.2832;
+ float sp=smoothstep(.09,0.,abs(fract((r-.97)/.065-turn)-.5))*(step(.97,r)*step(r,1.16)+step(2.505,r)*step(r,2.555));
+ col+=sp*(.025+.09*lit);
+ /* hand-etched matrix number */
+ vec2 e=vec2(a*75.,r*70.);
+ float etch=step(.62,h(floor(e)))*step(1.035,r)*step(r,1.085)*step(.5,a)*step(a,1.35)*step(.3,fract(a*9.));
+ col+=etch*(.015+.11*lit);
+ /* dust specks ride with the record */
+ vec2 c=p*34.,id=floor(c);
+ float dust=step(.988,h(id))*smoothstep(.13,.03,length(fract(c)-.2-.6*vec2(h(id+3.),h(id+7.))));
+ col+=dust*(.1+.3*lit);
+ /* a few hairline scratches, seen mostly where the light falls */
+ for(int k=0;k<6;k++){
+  float f=float(k),t=h(vec2(f,1.))*6.2832;
+  vec2 o=vec2(cos(t),sin(t))*(1.3+h(vec2(f,2.))),n=vec2(cos(t*2.7),sin(t*2.7)),q=p-o;
+  float line=smoothstep(.005,0.,abs(dot(q,n)))*smoothstep(.45,.05,abs(dot(q,vec2(-n.y,n.x))));
+  col+=line*(.008+.13*lit);
+ }
  gl_FragColor=vec4(col,1.);
 }`});
 /* record styles: a new pressing for each song */
@@ -145,6 +167,13 @@ wear(0);
 /* a new pressing every time a record is put on, even if the song is one you have heard */
 addEventListener('newrecord',()=>wear(next++*11%recipes.length));
 labelMat.color.set(0xc8c8c8);labelMat.roughness=.9;
+/* printed paper label: grain, pressing ring, soft worn edge and spindle hole */
+const paper=()=>{const c=labelMat.map?.image;if(!c?.getContext)return;const g=c.getContext('2d'),w=c.width,m=w/2;
+ g.save();for(let i=0;i<5000;i++){g.fillStyle=i%2?'rgba(255,255,255,.09)':'rgba(0,0,0,.09)';g.fillRect(Math.random()*w,Math.random()*w,1.5,1.5)}
+ const ring=(r,col,line)=>{g.strokeStyle=col;g.lineWidth=w*line;g.beginPath();g.arc(m,m,w*r,0,TAU);g.stroke()};
+ ring(.34,'rgba(0,0,0,.22)',.008);ring(.332,'rgba(255,255,255,.2)',.004);ring(.49,'rgba(0,0,0,.25)',.018);
+ ring(.034,'rgba(255,255,255,.35)',.008);g.fillStyle='#08080a';g.beginPath();g.arc(m,m,w*.028,0,TAU);g.fill();g.restore();labelMat.map.needsUpdate=true};
+paper();addEventListener('newrecord',paper);
 
 const put3=(geo,m,x,y,z,p=S)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 /* strobe dots on the platter rim */
@@ -184,7 +213,7 @@ const g=c.getContext('2d'),v=new THREE.Vector3(),calm=matchMedia('(prefers-reduc
 (function copy(){requestAnimationFrame(copy);if(w.hidden)return;
  if(!calm)record.rotation.y-=.012;
  R.render(S,C);
- let x0=1,x1=-1,y0=1,y1=-1;for(const x of[-4.4,4.4])for(const y of[-1,1.45])for(const z of[-3.2,3.2]){v.set(x,y,z).project(C);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
+ let x0=1,x1=-1,y0=1,y1=-1;for(const x of[-4.4,4.4])for(const y of S.scale.x<1?[-2.4,4]:[-1,1.45])for(const z of[-3.2,3.2]){v.set(x,y,z).project(C);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
  const W=R.domElement.width,H=R.domElement.height,sx=(x0+1)/2*W,sy=(1-y1)/2*H,sw=(x1-x0)/2*W,sh=(y1-y0)/2*H,k=Math.min(c.width/sw,c.height/sh);
  g.clearRect(0,0,c.width,c.height);g.drawImage(R.domElement,sx,sy,sw,sh,(c.width-sw*k)/2,(c.height-sh*k)/2,sw*k,sh*k)})();
 });
