@@ -104,19 +104,32 @@ for(let i=0;i<14;i++)add(new T.TorusGeometry(.3+i*.011,.004,6,48),dark,.65,.8,.4
 const walnut=tex(512,512,g=>grain(g,512,512,'#4a2a16'));walnut.wrapS=walnut.wrapT=T.RepeatWrapping;walnut.repeat.set(.16,.16);
 S.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='ExtrudeGeometry')o.material=std({map:walnut,color:0x7a5a4c,roughness:.3,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.7})});
 }
+/* grounding shadows, wood pores, aged metal and a scalloped horn edge */
+{
+const soft=new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:tex(256,256,g=>{g.filter='blur(22px)';g.fillStyle='rgba(0,0,0,.8)';g.fillRect(48,48,160,160)})});
+for(const[p,w,d,y]of[[G,10,10,-2.695],[P,10.4,10.4,-1.4]])add(new T.PlaneGeometry(w,d),soft,-1,y,.1,p).rotation.x=-Math.PI/2;
+const speckle=(base,n,dot,size)=>{const t=tex(512,512,g=>{g.fillStyle=base;g.fillRect(0,0,512,512);g.fillStyle=dot;for(let i=0;i<n;i++)g.fillRect(Math.random()*512,Math.random()*512,size[0]*Math.random()+.5,size[1]*Math.random()+.5)});t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+const pores=speckle('#ccc',5000,'#333',[1.5,9]),age=speckle('#aaa',2600,'#fff',[5,5]);
+const seen=new Set();
+for(const root of[G,P,...S.children.filter(o=>o.geometry?.type==='ExtrudeGeometry')])root.traverse(o=>{const m=o.material;if(!m||seen.has(m)||m===soft)return;seen.add(m);
+ if(m.metalness===1){m.roughnessMap=age;m.roughness=Math.min(1,m.roughness*1.5);m.needsUpdate=true}
+ else if(m.map&&m.clearcoat){m.bumpMap=pores;m.bumpScale=.006;m.needsUpdate=true}});
+const edge=new T.MeshPhysicalMaterial({color:0x2c150c,roughness:.3,clearcoat:1});
+for(let i=0;i<48;i++){const a=i/48*Math.PI*2;add(new T.SphereGeometry(.14,16,12),edge,Math.cos(a)*2.64,L,Math.sin(a)*2.64,horn)}
+}
 /* switch between the models: scale, height and floor level for each */
 const models={modern:[null,1,0,-1],retro:[G,.6,-.6,-2.71],case:[P,.57,-.95,-1.82]};
 let hidden=[],cur='modern';
 const ui=document.createElement('div');ui.className='model-pick';ui.setAttribute('role','group');ui.setAttribute('aria-label','Player model');
 ui.innerHTML='<button data-m="retro">80s</button><button data-m="case">2000s</button><button data-m="modern">Modern</button>';document.body.append(ui);
-const css=document.createElement('style');css.textContent='.model-pick{position:fixed;z-index:2;top:calc(var(--top,68px) + 10px);left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border-radius:99px;background:#121016cc}.model-pick button{padding:5px 14px;border-radius:99px;font-size:12px}.model-pick [aria-pressed=true]{background:#ffffff2b}body[data-view]:not([data-view=player]) .model-pick{display:none}';document.head.append(css);
+const css=document.createElement('style');css.textContent='.model-pick{position:fixed;z-index:3;top:calc(var(--top,68px) + 10px);left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border-radius:99px;background:#121016cc}.model-pick button{padding:5px 14px;border-radius:99px;font-size:12px}.model-pick [aria-pressed=true]{background:#ffffff2b}body[data-view]:not([data-view=player]) .model-pick{display:none}';document.head.append(css);
 function use(m){if(!models[m])m='modern';if(m!==cur){
  const[group,scale,y,floor]=models[m],was=cur!=='modern',is=m!=='modern';
  if(is&&!was){hidden=S.children.filter(o=>o!==G&&o!==P&&o!==record&&!o.isLight&&o.visible&&!o.material?.isShadowMaterial&&(o.isMesh||o.isGroup||o.isLine));hidden.forEach(o=>o.visible=false)}
  if(!is)hidden.forEach(o=>o.visible=true);
  if(is!==was)keys.forEach(k=>k.position.x+=is?100:-100); /* hidden buttons must not catch taps */
  S.children.forEach(o=>{if(o.material?.isShadowMaterial)o.position.y=floor});
- G.visible=group===G;P.visible=group===P;S.scale.setScalar(scale);S.position.y=y;cur=m}
+ G.visible=group===G;P.visible=group===P;lid.scale.setScalar(is?1e-6:1);S.scale.setScalar(scale);S.position.y=y;cur=m}
  ui.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('model',m)}catch{}}
 ui.onclick=e=>{const b=e.target.closest('button');if(b)use(b.dataset.m)};
 let saved='modern';try{saved=localStorage.getItem('model')||saved}catch{}use(saved);
