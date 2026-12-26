@@ -1,23 +1,4 @@
-const CACHE = 'portfolio-v33';
-const FILES = ['./', 'index.html', 'style.css', 'fx.js', 'install.js', 'extras.js', 'extras.css', 'more.js', 'more.css', 'glass.css', 'carousel.css', 'carousel.js', 'tools.js', 'plus.js', 'preview.js', 'ui.css', 'modern.css', 'ui.js', 'hub.js', 'manifest.webmanifest', 'icon-192.png', 'Me%20(2).jpeg', 'Mithilesh_Laddha.pdf'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-
-// Network first, so your updates show up; cache is used when offline.
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      if (res.status === 200) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
-});
+// always fetch from the network, so new uploads show up straight away; offline shows a short notice
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('You are offline. Connect to the internet to play music.',{headers:{'Content-Type':'text/plain'}})))});

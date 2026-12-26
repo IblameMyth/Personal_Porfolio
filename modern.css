@@ -1,43 +1,16 @@
-/* services: bento on desktop, one stacked column on phones */
-@media(min-width:901px){
-#services .u-bento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-#services .u-bento>*{width:auto;margin:0;border-radius:26px}
-#services .u-bento>:nth-child(n){grid-column:span 1!important}
-#services .u-bento>:nth-child(1),#services .u-bento>:nth-child(4),#services .u-bento>:nth-child(5){grid-column:span 2!important}
-#services .u-bento>:nth-child(6){grid-column:1/-1!important}
-}
-@media(max-width:900px){
-#services>div:last-child{display:flex!important;flex-direction:column;gap:14px;overflow:visible}
-#services>div:last-child>div{position:relative!important;top:0!important;width:100%!important;min-width:0;margin:0;flex:none}
-#services>div:last-child .t-btn{align-self:flex-start}
-}
-/* shimmer on main actions */
-.btn-outline,#contact .links a.primary,.u-fab{position:relative;overflow:hidden}
-.u-fab{position:fixed}
-.btn-outline::after,.u-fab::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%) 200% 0/250% 100%;animation:u-shine 3.5s linear infinite}
-@keyframes u-shine{to{background-position:-100% 0}}
-/* border beam on the front project */
-@property --u-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
-#portfolio .c3d .card:not(.c-side)::before{content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;padding:1.5px;border-radius:inherit;pointer-events:none;opacity:1!important;
-  background:conic-gradient(from var(--u-turn),transparent 70%,#ffc14d,#e62938,#2b6cff,transparent)!important;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:u-turn 5s linear infinite!important}
-@keyframes u-turn{to{--u-turn:360deg}}
-/* tools as an iOS sheet with switches */
-.u-view[open]{animation:u-rise .35s cubic-bezier(.3,1.25,.5,1)}
-@keyframes u-rise{from{opacity:0;translate:0 40px;scale:.96}}
-.u-view{border-radius:30px;background:rgba(17,22,38,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.6)}
-.u-tiles .t-btn{margin:0;padding:16px 12px;border-radius:18px}
-.u-tiles .u-switch{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
-.u-switch::after{content:"";width:46px;height:28px;border-radius:99px;background:radial-gradient(circle at 14px 50%,#fff 11px,transparent 12px) rgba(255,255,255,.2)}
-.u-switch[aria-checked="true"]::after{background:radial-gradient(circle at 32px 50%,#fff 11px,transparent 12px) #34c759}
-@media(max-width:600px){.u-view{margin:auto auto 0;width:100%;max-width:100%;border-radius:30px 30px 0 0}}
-@media(prefers-reduced-motion:reduce){.btn-outline::after,.u-fab::after,#portfolio .card::before,.u-view[open]{animation:none!important}}
-/* phones: drop the costly effects to stop lag */
-@media(max-width:760px),(pointer:coarse){
-  #particles,.x-aurora i:nth-child(n+2){display:none!important}
-  .x-aurora i{animation:none!important}
-  *:not(.mobile-dock):not(.c-lens){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .btn-outline::after,#portfolio .c3d .card:not(.c-side)::before{animation:none!important}
-  #portfolio .c3d .card{transition:transform .35s ease-out,opacity .3s!important}
-}
-#services .t-btn{margin-top:14px}
+/* Record-shop look: cover-art ambience, display type, sleeves for playlists */
+#ambient{position:fixed;inset:-80px;background:center/cover;filter:blur(80px) saturate(1.6);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#ambient.on{opacity:.28}
+h2,#now b,.welcome h1,.clock{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif}
+#now b{font-size:21px;letter-spacing:-.01em}
+#seek{appearance:none;-webkit-appearance:none;height:6px!important;border-radius:9px;background:linear-gradient(90deg,var(--hot),var(--cool)) 0/var(--fill,0%) 100% no-repeat,#ffffff1f}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 30%,#111 34% 62%,#eee 66%)}
+#seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
+/* playlist sleeves: the record slides out on hover */
+#pls{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 36px}
+#pls>p,#pls>.chip{grid-column:1/-1}
+#pls .track{flex-direction:column;align-items:flex-start;gap:10px;padding:0;overflow:visible;background:none}
+#pls .track .disc{position:relative;width:100%;height:auto;aspect-ratio:1;border-radius:10px;background:var(--art,linear-gradient(135deg,#7a5cff,#ff4fc3)) center/cover;box-shadow:0 14px 30px #000a;z-index:1}
+#pls .track .disc::after{content:"";position:absolute;inset:6%;border-radius:50%;z-index:-1;background:radial-gradient(circle,var(--hot) 0 17%,#0000 18%),repeating-radial-gradient(#0b0b0d 0 2px,#2b2b31 3px 4px);transition:transform .35s}
+#pls .track:hover .disc::after,#pls .track:focus-visible .disc::after{transform:translateX(24%) rotate(90deg)}
+@media(max-width:760px){#pls{grid-template-columns:repeat(2,1fr);gap:20px 28px}}
