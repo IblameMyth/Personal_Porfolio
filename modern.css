@@ -1,9 +1,16 @@
-/* bento services (Magic UI style) */
+/* services: bento on desktop, one stacked column on phones */
+@media(min-width:901px){
 #services .u-bento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-#services .u-bento>*{width:auto;margin:0;border-radius:26px;text-align:left}
-#services .u-bento>:nth-child(1),#services .u-bento>:nth-child(4),#services .u-bento>:nth-child(5){grid-column:span 2}
-@media(max-width:900px){#services .u-bento{grid-template-columns:repeat(2,minmax(0,1fr))}#services .u-bento>*{grid-column:auto!important}}
-@media(max-width:560px){#services .u-bento{grid-template-columns:1fr}}
+#services .u-bento>*{width:auto;margin:0;border-radius:26px}
+#services .u-bento>:nth-child(n){grid-column:span 1!important}
+#services .u-bento>:nth-child(1),#services .u-bento>:nth-child(4),#services .u-bento>:nth-child(5){grid-column:span 2!important}
+#services .u-bento>:nth-child(6){grid-column:1/-1!important}
+}
+@media(max-width:900px){
+#services>div:last-child{display:flex!important;flex-direction:column;gap:14px;overflow:visible}
+#services>div:last-child>div{position:relative!important;top:0!important;width:100%!important;min-width:0;margin:0;flex:none}
+#services>div:last-child .t-btn{align-self:flex-start}
+}
 /* shimmer on main actions */
 .btn-outline,#contact .links a.primary,.u-fab{position:relative;overflow:hidden}
 .u-fab{position:fixed}
@@ -25,4 +32,12 @@
 .u-switch[aria-checked="true"]::after{background:radial-gradient(circle at 32px 50%,#fff 11px,transparent 12px) #34c759}
 @media(max-width:600px){.u-view{margin:auto auto 0;width:100%;max-width:100%;border-radius:30px 30px 0 0}}
 @media(prefers-reduced-motion:reduce){.btn-outline::after,.u-fab::after,#portfolio .card::before,.u-view[open]{animation:none!important}}
-@media(min-width:901px){#services .u-bento>:nth-child(6){grid-column:1/-1}}
+/* phones: drop the costly effects to stop lag */
+@media(max-width:760px),(pointer:coarse){
+  #particles,.x-aurora i:nth-child(n+2){display:none!important}
+  .x-aurora i{animation:none!important}
+  *:not(.mobile-dock):not(.c-lens){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .btn-outline::after,#portfolio .c3d .card:not(.c-side)::before{animation:none!important}
+  #portfolio .c3d .card{transition:transform .35s ease-out,opacity .3s!important}
+}
+#services .t-btn{margin-top:14px}

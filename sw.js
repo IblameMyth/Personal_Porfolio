@@ -1,4 +1,4 @@
-const CACHE = 'portfolio-v32';
+const CACHE = 'portfolio-v33';
 const FILES = ['./', 'index.html', 'style.css', 'fx.js', 'install.js', 'extras.js', 'extras.css', 'more.js', 'more.css', 'glass.css', 'carousel.css', 'carousel.js', 'tools.js', 'plus.js', 'preview.js', 'ui.css', 'modern.css', 'ui.js', 'hub.js', 'manifest.webmanifest', 'icon-192.png', 'Me%20(2).jpeg', 'Mithilesh_Laddha.pdf'];
 
 self.addEventListener('install', e => {

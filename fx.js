@@ -142,7 +142,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + 0.4,
     v: Math.random() * 0.0004 + 0.0001
   }));
-  (function draw() {
+  if (!matchMedia('(max-width: 760px), (pointer: coarse)').matches) (function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     dots.forEach((d, i) => {
       d.y = (d.y - d.v + 1) % 1;
