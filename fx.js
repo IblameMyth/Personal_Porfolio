@@ -1,5 +1,5 @@
 // Spotlight that follows the pointer on service and project cards
-document.querySelectorAll('#services > div:last-child > div, #portfolio .card').forEach(card => {
+document.querySelectorAll('#services > div:last-child > div, #portfolio .card, #skills > div').forEach(card => {
   card.addEventListener('pointermove', e => {
     const box = card.getBoundingClientRect();
     card.style.setProperty('--x', `${e.clientX - box.left}px`);
@@ -11,30 +11,25 @@ document.querySelectorAll('#services > div:last-child > div, #portfolio .card').
   });
 });
 
-// Number ticker: skill percentages and bars count up when scrolled into view
+// Skill lines draw in when scrolled into view
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const draw = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.remove('wait');
+    draw.unobserve(target);
+  }));
   document.querySelectorAll('#skills > div > div').forEach(bar => {
-    const label = bar.querySelector('span');
-    const target = parseInt(label.textContent, 10);
-    const show = n => {
-      bar.style.setProperty('--value', n);
-      label.textContent = `${Math.round(n)}%`;
-    };
-    show(0);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      let start;
-      const step = time => {
-        start ??= time;
-        const p = Math.min((time - start) / 1200, 1);
-        show(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    observer.observe(bar);
+    bar.classList.add('wait');
+    draw.observe(bar);
   });
+}
+
+// Meteors behind the contact panel
+for (let i = 0; i < 10; i++) {
+  const meteor = document.getElementById('contact').appendChild(document.createElement('i'));
+  meteor.className = 'meteor';
+  meteor.setAttribute('aria-hidden', 'true');
+  meteor.style.cssText = `left:${10 + i * 9}%;animation-delay:${(i * 1.7) % 6}s;animation-duration:${4 + (i % 4)}s`;
 }
 
 // Scroll progress bar
@@ -241,4 +236,84 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
     button.addEventListener('pointerleave', () => { button.style.translate = ''; });
   });
+}
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // 3D tilt on project cards (mouse only)
+  document.querySelectorAll('#portfolio .card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const box = card.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width - 0.5;
+      const y = (e.clientY - box.top) / box.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
+  // Ripple on buttons
+  document.querySelectorAll('.btn-orange, .btn-outline').forEach(button => {
+    button.addEventListener('pointerdown', e => {
+      const box = button.getBoundingClientRect();
+      const ripple = button.appendChild(document.createElement('span'));
+      ripple.className = 'btn-ripple';
+      ripple.style.cssText = `left:${e.clientX - box.left}px;top:${e.clientY - box.top}px`;
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  // Confetti on "copy email"
+  document.getElementById('copy-email').addEventListener('click', () => {
+    const colors = ['#e62938', '#ffc14d', '#2b6cff', '#8bb7ff'];
+    for (let i = 0; i < 36; i++) {
+      const bit = document.body.appendChild(document.createElement('i'));
+      bit.className = 'confetti';
+      bit.style.cssText = `background:${colors[i % 4]};--dx:${(Math.random() - 0.5) * 360}px;--dy:${-60 - Math.random() * 220}px`;
+      setTimeout(() => bit.remove(), 900);
+    }
+  });
+}
+
+// Header highlight that slides to the hovered or focused link
+const navList = document.querySelector('header nav ul');
+if (navList) {
+  const pill = document.body.appendChild(document.createElement('span'));
+  pill.className = 'nav-slide';
+  navList.parentElement.appendChild(pill);
+  const move = e => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    const box = link.getBoundingClientRect();
+    const base = navList.parentElement.getBoundingClientRect();
+    pill.style.cssText = `opacity:1;width:${box.width}px;height:${box.height}px;translate:${box.left - base.left}px ${box.top - base.top}px`;
+  };
+  navList.addEventListener('pointerover', move);
+  navList.addEventListener('focusin', move);
+  navList.addEventListener('pointerleave', () => { pill.style.opacity = 0; });
+  navList.addEventListener('focusout', () => { pill.style.opacity = 0; });
+}
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Marquees speed up while you scroll, then settle
+  let lastY = scrollY, settle;
+  const setSpeed = rate => document.querySelectorAll('.marquee > div').forEach(row =>
+    row.getAnimations().forEach(animation => animation.updatePlaybackRate(rate)));
+  addEventListener('scroll', () => {
+    setSpeed(1 + Math.min(Math.abs(scrollY - lastY) / 12, 4));
+    lastY = scrollY;
+    clearTimeout(settle);
+    settle = setTimeout(() => setSpeed(1), 150);
+  }, { passive: true });
+
+  // Achievements arrive one at a time
+  const list = [...document.querySelectorAll('.education-card')]
+    .find(card => card.querySelector('h4')?.textContent.trim() === 'Achievements');
+  if (list && 'IntersectionObserver' in window) {
+    list.classList.add('stagger');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      list.classList.add('play');
+      observer.disconnect();
+    }, { threshold: 0.4 }).observe(list);
+  }
 }

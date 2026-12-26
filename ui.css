@@ -1,0 +1,70 @@
+header nav .nav-slide{display:none}
+header nav ul{touch-action:pan-y;user-select:none}
+header nav a.active{background:none}
+.u-lens{position:absolute;left:0;top:0;z-index:-1;border-radius:14px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 55%,rgba(255,255,255,.18));
+  -webkit-backdrop-filter:blur(10px) saturate(200%);backdrop-filter:blur(10px) saturate(200%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35);
+  transition:translate .45s cubic-bezier(.3,1.4,.5,1),width .3s,scale .25s}
+.u-lens.held{scale:1.12 1.25}
+@media(max-width:980px){.u-lens{display:none}}
+#portfolio .card{position:relative}
+#portfolio .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 70%)}
+#portfolio .card:hover::after{opacity:1}
+.u-view{width:min(560px,92vw);max-height:85vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text)}
+.u-view::backdrop{background:rgba(3,5,12,.7);backdrop-filter:blur(8px)}
+.u-view img{max-width:100%}
+@media(prefers-reduced-motion:reduce){.u-lens{transition:none}}
+/* warp carousel */
+#portfolio .c3d{perspective:900px!important;touch-action:pan-y;cursor:grab;user-select:none}
+#portfolio .c3d.dragging{cursor:grabbing}
+#portfolio .c3d .card{transform-origin:50% 50%;
+  transform:translateX(calc(var(--o,0) * 86%)) translateZ(calc(var(--a,0) * -60px)) rotateY(calc(var(--o,0) * -34deg)) skewY(calc(var(--v,0) * 1deg)) scaleX(calc(1 - var(--a,0) * .06))!important}
+#portfolio .c3d.dragging .card{transition:none!important}
+/* tools */
+.u-fab,.u-resume{position:fixed;left:16px;bottom:20px;z-index:60;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+.u-resume{bottom:70px}
+@media(max-width:760px){.u-fab{bottom:96px}.u-resume{bottom:146px}}
+.u-toast{position:fixed;left:50%;top:16px;translate:-50% -80px;z-index:99;padding:10px 18px;border-radius:99px;background:var(--panel);border:1px solid var(--line);opacity:0;pointer-events:none;transition:.3s}
+.u-toast.on{translate:-50% 0;opacity:1}
+.u-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.u-view label{display:block;margin:10px 0}
+.u-view select,.u-view input,.u-bar select{display:block;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.u-view label select{width:100%}
+.u-view>.t-btn,.u-view>a{margin:8px 8px 0 0}
+.u-row{display:block}
+.u-pdf{width:100%;height:55vh;border:0}
+.u-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.u-anchor{margin-left:10px;font-size:14px;opacity:.5}
+.u-big section p,.u-big section li{font-size:1.15em}
+.u-contrast{--muted:#e8edf7;--line:rgba(255,255,255,.5)}
+.u-calm *,.u-calm *::before,.u-calm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+.u-calm #particles{display:none}
+@media print{body{background:#fff!important;color:#000!important}*{color:#000!important}header,.mobile-dock,.u-fab,.u-resume,canvas,dialog{display:none!important}#portfolio .c3d{display:block!important}#portfolio .c3d .card{transform:none!important;opacity:1!important;visibility:visible!important}}
+/* phone carousel: one full card, a slim peek of its neighbours */
+@media(max-width:760px){
+  #portfolio .c3d{perspective:1000px!important;padding:12px 0 20px!important}
+  #portfolio .c3d .card{width:78%!important;min-height:0!important;padding-bottom:20px!important;
+    transform:translateX(calc(var(--o,0) * 104%)) rotateY(calc(var(--o,0) * -18deg)) scale(calc(1 - var(--a,0) * .1))!important}
+  #portfolio .c3d .c-side{opacity:.45!important}
+  #portfolio .c3d .c-far{opacity:0!important}
+  #portfolio .card .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #portfolio .card .links a{margin:0;text-align:center}
+    .c-bar{gap:8px}
+}
+@media(max-width:760px){.x-ring{display:none!important}}
+/* sharp text on project cards */
+#portfolio .c3d .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}
+#portfolio .c3d .card:not(.c-side){transform-style:flat}
+#portfolio .card .links{display:flex;flex-wrap:wrap;gap:10px}
+#portfolio .card .links>*{flex:1 1 130px;margin:0;justify-content:center;text-align:center}
+/* project toolbar */
+#portfolio .search{width:min(560px,100%);margin-inline:auto}
+.u-bar{align-items:center;gap:10px;margin:14px auto 0}
+.u-bar select{height:44px;border-radius:99px;padding:0 16px}
+/* contact actions */
+@media(max-width:760px){.u-bar select{width:100%}}
+/* solid cards so neighbours never show through the front one */
+#portfolio .c3d .card{background-color:#131a2d!important}
+@media(min-width:761px){#portfolio .c3d .card{transform:translateX(calc(var(--o,0) * 98%)) translateZ(calc(var(--a,0) * -60px)) rotateY(calc(var(--o,0) * -30deg))!important}}

@@ -1,0 +1,28 @@
+/* bento services (Magic UI style) */
+#services .u-bento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#services .u-bento>*{width:auto;margin:0;border-radius:26px;text-align:left}
+#services .u-bento>:nth-child(1),#services .u-bento>:nth-child(4),#services .u-bento>:nth-child(5){grid-column:span 2}
+@media(max-width:900px){#services .u-bento{grid-template-columns:repeat(2,minmax(0,1fr))}#services .u-bento>*{grid-column:auto!important}}
+@media(max-width:560px){#services .u-bento{grid-template-columns:1fr}}
+/* shimmer on main actions */
+.btn-outline,#contact .links a.primary,.u-fab{position:relative;overflow:hidden}
+.u-fab{position:fixed}
+.btn-outline::after,.u-fab::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%) 200% 0/250% 100%;animation:u-shine 3.5s linear infinite}
+@keyframes u-shine{to{background-position:-100% 0}}
+/* border beam on the front project */
+@property --u-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+#portfolio .c3d .card:not(.c-side)::before{content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;padding:1.5px;border-radius:inherit;pointer-events:none;opacity:1!important;
+  background:conic-gradient(from var(--u-turn),transparent 70%,#ffc14d,#e62938,#2b6cff,transparent)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:u-turn 5s linear infinite!important}
+@keyframes u-turn{to{--u-turn:360deg}}
+/* tools as an iOS sheet with switches */
+.u-view[open]{animation:u-rise .35s cubic-bezier(.3,1.25,.5,1)}
+@keyframes u-rise{from{opacity:0;translate:0 40px;scale:.96}}
+.u-view{border-radius:30px;background:rgba(17,22,38,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.6)}
+.u-tiles .t-btn{margin:0;padding:16px 12px;border-radius:18px}
+.u-tiles .u-switch{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.u-switch::after{content:"";width:46px;height:28px;border-radius:99px;background:radial-gradient(circle at 14px 50%,#fff 11px,transparent 12px) rgba(255,255,255,.2)}
+.u-switch[aria-checked="true"]::after{background:radial-gradient(circle at 32px 50%,#fff 11px,transparent 12px) #34c759}
+@media(max-width:600px){.u-view{margin:auto auto 0;width:100%;max-width:100%;border-radius:30px 30px 0 0}}
+@media(prefers-reduced-motion:reduce){.btn-outline::after,.u-fab::after,#portfolio .card::before,.u-view[open]{animation:none!important}}
+@media(min-width:901px){#services .u-bento>:nth-child(6){grid-column:1/-1}}

@@ -1,0 +1,17 @@
+.c-bar{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0}
+.c-count{min-width:48px;text-align:center;color:var(--muted)}
+#portfolio .c3d{display:grid!important;grid-template-columns:minmax(0,1fr)!important;perspective:1100px;overflow:hidden;padding:24px 0 36px}
+#portfolio .c3d .card{grid-area:1/1!important;justify-self:center;width:min(440px,80%);min-width:0;min-height:320px;opacity:calc(1 - var(--a,0) * .28)!important;z-index:calc(10 - var(--a,0));filter:none!important;
+  transform:translateX(calc(var(--o,0) * 58%)) translateZ(calc(var(--a,0) * -190px)) rotateY(calc(var(--o,0) * -34deg))!important;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s!important;cursor:pointer;background-color:rgba(15,20,36,.9)!important}
+#portfolio .c3d .card[hidden]{display:none!important}
+#portfolio .c3d .card.c-far{opacity:0!important;visibility:hidden}
+#portfolio .c3d .c-side>*{pointer-events:none}
+.c-lens{display:none}
+@media(max-width:760px){
+  .mobile-dock{border-radius:34px!important;-webkit-backdrop-filter:blur(24px) saturate(200%)!important;backdrop-filter:blur(24px) saturate(200%)!important;background:var(--glass),rgba(15,20,36,.5)!important;touch-action:none}
+  .mobile-dock .dock-link{position:relative;z-index:1;background:none!important;box-shadow:none!important}
+  .c-lens{display:block;position:absolute;left:0;top:5px;bottom:5px;border-radius:28px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.2));box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 2px rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35);transition:translate .4s cubic-bezier(.3,1.4,.5,1),width .3s}
+}
+@media(prefers-reduced-motion:reduce){#portfolio .c3d .card,.c-lens{transition:none!important}}
+@media(max-width:760px){.m-pill{display:none}}
