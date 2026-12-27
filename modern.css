@@ -1,12 +1,12 @@
-/* services: bento on desktop, one stacked column on phones */
-@media(min-width:901px){
-#services .u-bento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-#services .u-bento>*{width:auto;margin:0;border-radius:26px}
-#services .u-bento>:nth-child(n){grid-column:span 1!important}
-#services .u-bento>:nth-child(1),#services .u-bento>:nth-child(4),#services .u-bento>:nth-child(5){grid-column:span 2!important}
-#services .u-bento>:nth-child(6){grid-column:1/-1!important}
+/* services: even 3 x 2 grid on desktop, 2 x 3 on tablets, one column on phones */
+@media(min-width:601px){
+#services>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible}
+#services>div:last-child>div:nth-child(n){display:flex;flex-direction:column;align-items:flex-start;grid-column:auto!important;position:relative!important;top:0!important;width:auto;min-width:0;margin:0;border-radius:26px}
+#services>div:last-child .t-btn{margin-top:auto}
+#services>div:last-child p{margin-bottom:16px}
 }
-@media(max-width:900px){
+@media(min-width:901px){#services>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
 #services>div:last-child{display:flex!important;flex-direction:column;gap:14px;overflow:visible}
 #services>div:last-child>div{position:relative!important;top:0!important;width:100%!important;min-width:0;margin:0;flex:none}
 #services>div:last-child .t-btn{align-self:flex-start}
